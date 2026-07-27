@@ -50,6 +50,16 @@ for (const relative of requiredFiles) {
 
 let jsonLdBlocks = 0;
 const canonicalOrigins = new Set();
+const canonicalUrls = new Map();
+const titles = new Map();
+const descriptions = new Map();
+
+function trackUnique(values, value, relative) {
+  const pages = values.get(value) ?? [];
+  pages.push(relative);
+  values.set(value, pages);
+}
+
 for (const file of htmlFiles) {
   const relative = path.relative(root, file).replaceAll('\\', '/');
   const html = await readFile(file, 'utf8');
@@ -58,11 +68,17 @@ for (const file of htmlFiles) {
   expect(countMatches(html, /<h1\b/g) === 1, `${relative} 应有且仅有一个 H1`);
   expect(/<html lang="zh-CN">/.test(html), `${relative} 缺少 lang=zh-CN`);
 
+  const title = html.match(/<title>([^<]+)<\/title>/)?.[1];
+  const description = html.match(/<meta name="description" content="([^"]+)">/)?.[1];
+  if (title) trackUnique(titles, title, relative);
+  if (description) trackUnique(descriptions, description, relative);
+
   const canonical = html.match(/<link rel="canonical" href="([^"]+)">/)?.[1];
   expect(Boolean(canonical), `${relative} 缺少 canonical`);
   if (canonical) {
     expect(!canonical.includes('?'), `${relative} canonical 不应包含查询参数`);
     canonicalOrigins.add(new URL(canonical).origin);
+    trackUnique(canonicalUrls, canonical, relative);
   }
 
   for (const match of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
@@ -77,6 +93,9 @@ for (const file of htmlFiles) {
 
 expect(htmlFiles.length === 83, `静态 HTML 页面数量应为 83，实际为 ${htmlFiles.length}`);
 expect(canonicalOrigins.size === 1, `canonical 来源应唯一，实际为 ${Array.from(canonicalOrigins).join(', ')}`);
+for (const [title, pages] of titles) expect(pages.length === 1, `title 重复：${title}（${pages.join('、')}）`);
+for (const [description, pages] of descriptions) expect(pages.length === 1, `description 重复：${description}（${pages.join('、')}）`);
+for (const [canonical, pages] of canonicalUrls) expect(pages.length === 1, `canonical 重复：${canonical}（${pages.join('、')}）`);
 
 const canonicalOrigin = Array.from(canonicalOrigins)[0] ?? '';
 const robots = await readFile(path.join(root, 'robots.txt'), 'utf8');
@@ -87,6 +106,11 @@ const llms = await readFile(path.join(root, 'llms.txt'), 'utf8');
 
 expect(/<sitemapindex\b/.test(sitemapIndex), '内容 sitemap 索引格式不完整');
 expect(/<urlset\b/.test(sitemap), '内容 sitemap 格式不完整');
+const sitemapUrls = new Set(Array.from(sitemap.matchAll(/<loc>([^<]+)<\/loc>/g), (match) => match[1]));
+expect(sitemapUrls.size === htmlFiles.length, `sitemap URL 数量应为 ${htmlFiles.length}，实际为 ${sitemapUrls.size}`);
+for (const canonical of canonicalUrls.keys()) expect(sitemapUrls.has(canonical), `canonical 未进入 sitemap：${canonical}`);
+for (const url of sitemapUrls) expect(canonicalUrls.has(url), `sitemap URL 没有对应 canonical：${url}`);
+expect(countMatches(sitemap, /<lastmod>\d{4}-\d{2}-\d{2}(?:T[^<]+)?<\/lastmod>/g) > 0, '内容 sitemap 缺少 lastmod');
 expect(/<video:video>/.test(videoSitemap), '视频 sitemap 未包含视频条目');
 expect(videoSitemap.includes('yu-chenghui-shuangshoujian.mp4'), '视频 sitemap 未引用高清发布视频');
 expect(llms.includes('朝鲜势法') && llms.includes('人物与资料'), 'llms.txt 缺少核心资料入口');

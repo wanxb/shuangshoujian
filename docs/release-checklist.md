@@ -1,6 +1,6 @@
 # 于承惠双手剑上线验收表
 
-更新日期：2026-07-20
+更新日期：2026-07-27
 
 状态：已执行，有条件通过（详见 `docs/release-report.md`）
 
@@ -99,14 +99,14 @@
 
 - [x] 每页具有唯一、准确的 `<title>` 和 meta description。
 - [x] `<html lang="zh-CN">` 正确。
-- [ ] 每页 canonical 唯一且使用正式 HTTPS 域名。
+- [x] 每页 canonical 唯一且使用正式 HTTPS 域名。
 - [ ] Open Graph 标题、摘要、图片和 URL 正确。
-- [ ] 正式页面允许索引，草稿和重复参数页按规则 `noindex`。
+- [x] 正式页面允许索引，草稿和重复参数页按规则 `noindex`。
 - [ ] 站内重点页面至少有一个普通 HTML 链接入口。
 - [ ] 404 页面返回正确状态，旧路由有 301 时映射准确。
 - [x] `robots.txt` 可访问；正式域名配置后复核 sitemap 声明。
 - [x] 内容 sitemap 结构与 canonical 来源一致；正式域名配置后复核 URL。
-- [ ] `lastmod` 只反映实质内容更新。
+- [x] `lastmod` 由内容 `updatedAt` 生成，只反映实质内容更新。
 
 ## 10. 视频与图片 SEO
 
@@ -159,7 +159,7 @@
 - [x] 内容关系、时间码和权利校验通过。
 - [x] TypeScript 类型检查通过。
 - [x] Vitest 单元和组件测试通过。
-- [x] Astro 严格候选构建通过；正式发布构建等待环境配置。
+- [x] Astro 严格候选构建与 Cloudflare Pages 正式部署通过。
 - [x] Playwright 核心流程通过。
 - [x] 四个目标视口及手机横屏、手机动作页的视觉截图已人工检查。
 - [x] 8 个关键页控制台无未处理错误、资源 404 或 hydration 警告。
@@ -167,7 +167,7 @@
 
 ## 15. 搜索平台与监测
 
-- [ ] Google Search Console 已验证并提交 sitemap。
+- [x] Google Search Console 已验证；内容 sitemap 与视频 sitemap 于 2026-07-27 提交成功。
 - [ ] Bing Webmaster Tools 已验证并提交 sitemap。
 - [ ] 百度搜索资源平台已验证并提交站点。
 - [ ] 搜索平台未报告错误 noindex、canonical 或抓取阻塞。
