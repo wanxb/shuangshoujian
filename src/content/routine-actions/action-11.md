@@ -1,5 +1,5 @@
 ---
-title: "拔带反刺剑"
+title: "拨带反刺剑"
 summary: "第一段第四组动作 11，按教学影像整理。"
 editorialStatus: "needs-review"
 sourceIds: ["video-main"]
@@ -9,7 +9,7 @@ noindex: false
 actionNumber: 11
 sectionNumber: 1
 groupId: "section-1-group-4"
-subtitleTitle: "拔带反刺剑"
+subtitleTitle: "拨带反刺剑"
 techniqueIds: []
 start: 518
 end: 519

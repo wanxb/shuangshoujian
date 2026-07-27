@@ -1,5 +1,5 @@
 ---
-title: "退步撩剑提步剑"
+title: "退步撩剑提劈剑"
 summary: "第一段第四组动作 12，按教学影像整理。"
 editorialStatus: "needs-review"
 sourceIds: ["video-main"]
@@ -9,7 +9,7 @@ noindex: false
 actionNumber: 12
 sectionNumber: 1
 groupId: "section-1-group-4"
-subtitleTitle: "退步撩剑提步剑"
+subtitleTitle: "退步撩剑提劈剑"
 techniqueIds: []
 start: 519
 end: 532

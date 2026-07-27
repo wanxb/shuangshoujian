@@ -1,5 +1,5 @@
 ---
-title: "活步拔格剑"
+title: "活步拨格剑"
 summary: "第一段第二组动作 5，按教学影像整理。"
 editorialStatus: "needs-review"
 sourceIds: ["video-main"]
@@ -9,7 +9,7 @@ noindex: false
 actionNumber: 5
 sectionNumber: 1
 groupId: "section-1-group-2"
-subtitleTitle: "活步拔格剑"
+subtitleTitle: "活步拨格剑"
 techniqueIds: []
 start: 470
 end: 474

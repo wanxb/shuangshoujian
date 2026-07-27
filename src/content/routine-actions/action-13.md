@@ -1,5 +1,5 @@
 ---
-title: "连击貳剑"
+title: "连击贰剑"
 summary: "第一段第五组动作 13，按教学影像整理。"
 editorialStatus: "needs-review"
 sourceIds: ["video-main"]
@@ -9,7 +9,7 @@ noindex: false
 actionNumber: 13
 sectionNumber: 1
 groupId: "section-1-group-5"
-subtitleTitle: "连击貳剑"
+subtitleTitle: "连击贰剑"
 techniqueIds: []
 start: 537
 end: 539
